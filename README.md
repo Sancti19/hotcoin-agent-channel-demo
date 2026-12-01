@@ -148,7 +148,7 @@ Techniques used: views, CTEs, window functions (`ROW_NUMBER`, `LAG`, `RANK`, `CO
 
 ## Weekly report
 
-[`reports/Weekly_Report_2026-11-23.pdf`](reports/Weekly_Report_2026-11-23.pdf), made in Gamma: headline numbers, top movers, issues found, and next actions with owners.
+[`reports/Weekly_Report_2026-11-23.pdf`](https://github.com/Sancti19/hotcoin-agent-channel-demo/blob/main/reports/Weekly_Report_2026-11-23.pdf.pdf), made in Gamma: headline numbers, top movers, issues found, and next actions with owners.
 
 ## How to reproduce
 
