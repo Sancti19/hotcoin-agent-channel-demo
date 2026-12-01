@@ -1,4 +1,3 @@
-
 # Agent Channel Operations Demo: Hotcoin
 
 **The weekly operations behind a crypto exchange's agent (affiliate) program: checking the data, calculating rebates, reconciling payouts and reporting to the team.**
@@ -23,9 +22,9 @@ Built with **Excel, MySQL, Python and Gamma**.
 ## What I found
 
 1. **5 payout errors worth 440.00 USDT.** 2 agents were underpaid, 2 overpaid, and 1 payment was missed entirely (184.22 USDT to AG026 for the week of 2 Nov). The net gap is only 12.66 USDT, which hides an error 35× larger.
-2. **One agent shows a wash-trading pattern.** AG027's 3 users produced 18.5% of all November fees, 98.2% of it through API orders. That's about 3.4M USDT per trader per week against a median of 66K for other agents. It earned 1,610.54 USDT in rebates. **Recommendation:** hold its rebates and review them under the exchange's abnormal-trading rule.
-3. **241.23 USDT of rebates never reached 9 agents.** 12 referred users were registered under mistyped agent codes (`AGO28` with a letter O, `ag002` in lowercase). This is the classic "my rebate is missing" ticket. Fixing the codes also keeps AG012 at Gold instead of dropping it to Silver.
-4. **37 data errors caught before any rebate was calculated:** 10 duplicate user IDs (which double-count 13 trade rows in a SQL join), 12 users under unknown agent codes, and 15 trades with a zero or negative fee.
+2. **One agent shows a wash-trading pattern.** AG027's 3 users produced 18.5% of all November fees, 98.2% of it through API orders. That's about 3.4M USDT per trader per week against a median of 64K across all agents. It earned 1,610.54 USDT in rebates. **Recommendation:** hold its rebates and review them under the exchange's abnormal-trading rule.
+3. **241.23 USDT of rebates never reached 9 agents.** 12 referred users were registered under mistyped agent codes (`AGO28` with a letter O instead of a zero, `AG-002` with an extra hyphen). This is the classic "my rebate is missing" ticket. Fixing the codes also keeps AG012 at Gold instead of dropping it to Silver.
+4. **37 data errors caught before any rebate was calculated:** 10 duplicate user IDs (which double-count 13 trade rows in a SQL join), 12 users under unknown agent codes, and 15 trades with a zero or negative fee, which understates fees by about 564 USDT.
 5. **Spot is 2% of volume but 10% of fees.** Spot fees (0.20%) are about 5× futures fees per dollar traded, so agents who bring spot traders are worth more than their volume suggests.
 
 ## The problem this solves
@@ -89,17 +88,37 @@ All amounts are in USDT. The errors were planted on purpose so the checks have s
 
 [`excel/Agent_Channel_Workbook.xlsx`](excel/Agent_Channel_Workbook.xlsx)
 
+Every number is a live formula (about 27,600 of them), so changing a rule or a data row updates every tab.
+
 | Tab | What it does |
 | --- | --- |
-| Data_Checks | Counts and lists every data problem before any calculation runs |
-| Rebate_Calc | Rebate per agent per week, using tier rates and the API rule |
-| Payout_Check | Calculated vs paid, the difference, and a status (OK / Underpaid / Overpaid / Missing) |
-| Weekly_Summary | This week vs last week: active agents, traders, volume, fees, rebates |
-| Pivots | Fees by country and week, top agents, spot vs futures mix |
+| Data_Checks | Counts every data problem before any calculation runs, plus a fix list of mistyped agent codes and the rebate each agent is owed |
+| Tier_Review | Recalculates each agent's tier from October results and compares it with the tier on file |
+| Rebate_Calc | Rebate payable per agent per November week, using tier rates and the API rule |
+| Payout_Check | Calculated vs paid for all 120 agent-weeks, with the difference and a status (OK / Underpaid / Overpaid / Missing) |
+| Risk_Screen | Flags agents with a wash-trading pattern (adjustable thresholds) and dormant agents |
+| Weekly_Summary | Report week vs previous week, an 8-week trend and charts. Change one cell to report any week |
+| Breakdowns | November by product, country, agent type and tier, plus the top 10 agents |
+| Pivots | PivotTable of fees by agent and week, with slicers |
+| Rules, Agents, Users, Trades, Payouts | The data. Grey headers mark calculated helper columns; problem rows are highlighted |
 
-Techniques used: Excel Tables, named ranges, SUMIFS/COUNTIFS, INDEX/MATCH lookups (including on two conditions), conditional formatting, PivotTables.
+Techniques used: Excel Tables, named ranges, SUMIFS/COUNTIFS, INDEX/MATCH, SUMPRODUCT, conditional formatting, input cells kept apart from formulas, charts, PivotTables and slicers.
+
+**Payout check:** 5 errors out of 120 agent-weeks.
 
 ![Payout check](images/payout_check.png)
+
+**Data checks:** problems caught before any rebate is calculated.
+
+![Data checks](images/data_checks.png)
+
+**Risk screen:** AG027 flagged for review.
+
+![Risk screen](images/risk_screen.png)
+
+**Weekly summary:** 23–29 Nov vs the week before.
+
+![Weekly summary](images/weekly_summary.png)
 
 ## SQL queries
 
@@ -134,8 +153,8 @@ The Excel workbook needs nothing installed. Open it and every tab is ready.
 | Role responsibility | Where it's shown |
 | --- | --- |
 | Data collection, information maintenance, status updates | `agents` table (status, tier, BD owner), Data_Checks |
-| Agent policies and rebate rules | Rebate rules above, Rules tab |
-| Collecting, entering, verifying and analysing channel data | Data_Checks, Rebate_Calc, SQL queries |
+| Agent policies and rebate rules | Rebate rules above, Rules tab, Tier_Review |
+| Collecting, entering, verifying and analysing channel data | Data_Checks, Rebate_Calc, Risk_Screen, SQL queries |
 | Weekly, monthly and business reports | Weekly_Summary, weekly report |
 | Reward distribution | Payout_Check: every payout checked against the calculated rebate |
 | Agent and BD inquiries, issue follow-up | Missing rebates and payout errors traced to their cause |
