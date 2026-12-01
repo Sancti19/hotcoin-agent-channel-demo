@@ -1,0 +1,6 @@
+week_start,agent_id,agent_name,rebate_payable,rebate_paid_usdt,difference,status
+2026-11-02,AG017,Ibadan Traders Club,79.87,59.90,-19.97,Underpaid
+2026-11-02,AG026,Enugu Traders Club,184.22,,-184.22,Missing
+2026-11-09,AG001,Bosphorus Crypto,88.57,66.43,-22.14,Underpaid
+2026-11-16,AG014,Eko Signals,101.28,121.54,20.26,Overpaid
+2026-11-23,AG002,Accra Crypto,967.05,1160.46,193.41,Overpaid

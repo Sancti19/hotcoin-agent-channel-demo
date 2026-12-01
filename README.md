@@ -43,7 +43,7 @@ This project runs that loop end to end on a realistic dataset.
 | Folder | Tool | What it shows |
 | --- | --- | --- |
 | [`excel/`](excel/) | Excel | Data checks, rebate calculator, payout reconciliation, weekly summary, pivot tables |
-| [`sql/`](sql/) | MySQL | Schema and 5 business queries. Rebate totals match Excel to the cent |
+| [`sql/`](sql/) | MySQL | Schema and load script, 4 clean views, 3 data checks and 5 business queries, with saved results. Totals match Excel to the cent |
 | [`reports/`](reports/) | Gamma | Weekly report for 23–29 Nov 2026 |
 | [`python/`](python/) | Python | Script that generates the mock dataset, errors included |
 | [`data/`](data/) | CSV | 5 tables plus a data dictionary |
@@ -122,15 +122,20 @@ Techniques used: Excel Tables, named ranges, SUMIFS/COUNTIFS, INDEX/MATCH, SUMPR
 
 ## SQL queries
 
-[`sql/01_schema.sql`](sql/01_schema.sql) creates the tables and loads the CSVs. [`sql/02_queries.sql`](sql/02_queries.sql) answers:
+[`sql/01_schema.sql`](sql/01_schema.sql) creates the tables and loads the CSVs. It uses DECIMAL for money and a settings table that mirrors the Excel Rules tab, so no query hard-codes a rate. [`sql/02_queries.sql`](sql/02_queries.sql) builds 4 clean views, then answers 8 questions. Every result is saved in [`sql/results/`](sql/results/).
 
-1. **What rebate does each agent earn per week?** Matches the Excel total of 20,503.62 USDT.
-2. **Where does the payout ledger disagree with the calculation?**
-3. **Who are the top 10 agents by fees, and how did they move week-on-week?** Uses window functions (`LAG`).
-4. **Which agents have gone dormant?**
-5. **Which agents look like wash trading?** Volume per trader and share of API orders.
+| # | Question | Result |
+| --- | --- | --- |
+| A1 | How many user rows are repeated, and how many trades would a naive join double-count? | 10 rows, 13 trades |
+| A2 | Which users sit under a mistyped agent code, and what is each agent owed? | 12 users, 241.23 USDT owed to 9 agents |
+| A3 | Which trades have volume but no fee, and how much fee is missing? | 15 trades, 564.46 USDT |
+| Q1 | What rebate does each agent earn per week? | 20,503.62 USDT, matching Excel to the cent |
+| Q2 | Where does the payout ledger disagree with the calculation? | 5 errors worth 440.00 USDT |
+| Q3 | Who are the top 10 agents this week, and how did they move? | Ranked list with week-on-week change |
+| Q4 | Which agents have gone dormant? | AG008 and AG019 |
+| Q5 | Which agents look like wash trading? | AG027: 52× the median volume per trader, 98% API |
 
-Duplicate users are removed in a CTE first. Otherwise the join double-counts trades.
+Techniques used: views, CTEs, window functions (`ROW_NUMBER`, `LAG`, `RANK`, `COUNT() OVER`), conditional aggregation, a calendar × agent grid so `LAG` compares adjacent weeks, a median without a `MEDIAN()` function, and a workaround for MySQL's missing `FULL OUTER JOIN`.
 
 ## Weekly report
 
@@ -143,7 +148,9 @@ Duplicate users are removed in a CTE first. Otherwise the join double-counts tra
 pip install -r python/requirements.txt
 python python/generate_data.py data/
 
-# 2. MySQL: run sql/01_schema.sql (creates the tables and loads the CSVs), then sql/02_queries.sql
+# 2. MySQL 8, from the repository root
+mysql --local-infile=1 -u root -p < sql/01_schema.sql
+mysql -u root -p < sql/02_queries.sql
 ```
 
 The Excel workbook needs nothing installed. Open it and every tab is ready.
