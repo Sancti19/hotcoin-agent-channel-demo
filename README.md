@@ -45,7 +45,7 @@ This project runs that loop end to end on a realistic dataset.
 | [`excel/`](excel/) | Excel | Data checks, rebate calculator, payout reconciliation, weekly summary, pivot tables |
 | [`sql/`](sql/) | MySQL | Schema and load script, 4 clean views, 3 data checks and 5 business queries, with saved results. Totals match Excel to the cent |
 | [`reports/`](reports/) | Gamma | Weekly report for 23–29 Nov 2026 |
-| [`python/`](python/) | Python | Script that generates the mock dataset, errors included |
+| [`python/`](python/) | Python | Data generator (fixed seed, identical output every run) and a one-command weekly checks script |
 | [`data/`](data/) | CSV | 5 tables plus a data dictionary |
 
 ## How the rebate program works
@@ -137,6 +137,15 @@ Techniques used: Excel Tables, named ranges, SUMIFS/COUNTIFS, INDEX/MATCH, SUMPR
 
 Techniques used: views, CTEs, window functions (`ROW_NUMBER`, `LAG`, `RANK`, `COUNT() OVER`), conditional aggregation, a calendar × agent grid so `LAG` compares adjacent weeks, a median without a `MEDIAN()` function, and a workaround for MySQL's missing `FULL OUTER JOIN`.
 
+## Python
+
+| Script | What it does |
+| --- | --- |
+| [`generate_data.py`](python/generate_data.py) | Builds the 5 CSVs: lopsided agent sizes, users whose activity fades, futures-heavy volume, a market-shock week, and the planted errors. Fixed seed, so the output is identical on every run. |
+| [`channel_checks.py`](python/channel_checks.py) | Runs the whole Monday routine in one command: data checks, tier review, rebates, payout reconciliation, risk screen and weekly KPIs. Saves the numbers as Markdown for the weekly report. |
+
+`channel_checks.py` is a third, independent calculation. Its totals (20,503.62 USDT payable, 440.00 USDT of payout errors, 241.23 USDT owed) match Excel and SQL exactly. The output for 23–29 Nov is in [`reports/weekly_numbers_2026-11-23.md`](reports/weekly_numbers_2026-11-23.md).
+
 ## Weekly report
 
 [`reports/Weekly_Report_2026-11-23.pdf`](reports/Weekly_Report_2026-11-23.pdf), made in Gamma: headline numbers, top movers, issues found, and next actions with owners.
@@ -151,6 +160,9 @@ python python/generate_data.py data/
 # 2. MySQL 8, from the repository root
 mysql --local-infile=1 -u root -p < sql/01_schema.sql
 mysql -u root -p < sql/02_queries.sql
+
+# 3. Weekly checks report for any week
+python python/channel_checks.py --week 2026-11-23 --markdown reports/weekly_numbers_2026-11-23.md
 ```
 
 The Excel workbook needs nothing installed. Open it and every tab is ready.
@@ -167,7 +179,8 @@ The Excel workbook needs nothing installed. Open it and every tab is ready.
 | Agent and BD inquiries, issue follow-up | Missing rebates and payout errors traced to their cause |
 | CRM, agent ledgers, issue tracking | Agents tab, payout ledger, Payout_Check |
 | Spot and futures concepts | Fee model, API order rules, liquidations data |
-| Excel, SQL, Python | The whole project |
+| Excel functions and pivot tables, SQL, BI | Excel workbook, `sql/` |
+| Data scripting (Python) | `generate_data.py`, `channel_checks.py`: the weekly routine automated |
 
 ## About me
 
