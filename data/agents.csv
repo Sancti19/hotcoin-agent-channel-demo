@@ -1,0 +1,31 @@
+agent_id,agent_name,agent_type,country,bd_owner,referral_code,onboarded_date,tier,status
+AG001,Bosphorus Crypto,KOL,Turkey,BD01,HC617139,2026-07-06,Bronze,Active
+AG002,Accra Crypto,KOL,Ghana,BD02,HC671245,2026-03-28,Gold,Active
+AG003,Naija Crypto,KOL,Nigeria,BD03,HC608835,2026-08-14,Bronze,Active
+AG004,Kampala Crypto,KOL,Uganda,BD01,HC598220,2026-04-09,Gold,Active
+AG005,Nile Crypto,KOL,Uganda,BD02,HC181509,2026-08-08,Silver,Active
+AG006,Kigali Traders Club,Community,Rwanda,BD01,HC603285,2026-03-02,Silver,Active
+AG007,Lagos Signals,Trading group,Nigeria,BD03,HC815420,2026-08-07,Bronze,Active
+AG008,Jozi Crypto,KOL,South Africa,BD02,HC373554,2026-08-05,Bronze,Dormant
+AG009,Mekong Traders Club,Community,Vietnam,BD01,HC642553,2026-08-04,Gold,Active
+AG010,Nairobi Signals,Trading group,Kenya,BD01,HC127736,2026-07-11,Bronze,Active
+AG011,Cape Crypto,KOL,South Africa,BD02,HC412748,2026-06-03,Silver,Active
+AG012,Durban Crypto,KOL,South Africa,BD03,HC493045,2026-07-20,Gold,Active
+AG013,Rift Traders Club,Community,Kenya,BD03,HC984463,2026-04-25,Gold,Active
+AG014,Eko Signals,Trading group,Nigeria,BD02,HC293125,2026-08-04,Silver,Active
+AG015,Protea Crypto,KOL,South Africa,BD01,HC348893,2026-06-20,Bronze,Active
+AG016,Abuja Crypto,KOL,Nigeria,BD03,HC467675,2026-05-31,Bronze,Active
+AG017,Ibadan Traders Club,Community,Nigeria,BD02,HC993398,2026-06-10,Silver,Active
+AG018,Volta Academy,Academy,Ghana,BD03,HC868061,2026-06-22,Bronze,Active
+AG019,Kumasi Signals,Trading group,Ghana,BD01,HC131223,2026-03-08,Bronze,Dormant
+AG020,Kivu Traders Club,Community,Rwanda,BD01,HC310545,2026-03-28,Bronze,Active
+AG021,Mombasa Crypto,KOL,Kenya,BD03,HC839506,2026-04-19,Bronze,Active
+AG022,Savanna Academy,Academy,Kenya,BD03,HC152472,2026-03-23,Silver,Active
+AG023,Tema Signals,Trading group,Ghana,BD02,HC870102,2026-05-27,Bronze,Active
+AG024,Anatolia Signals,Trading group,Turkey,BD03,HC353245,2026-07-12,Bronze,Active
+AG025,Kano Traders Club,Community,Nigeria,BD03,HC925886,2026-07-09,Platinum,Active
+AG026,Enugu Traders Club,Community,Nigeria,BD02,HC364234,2026-06-03,Silver,Active
+AG027,Saigon Quant Signals,Trading group,Vietnam,BD03,HC490884,2026-08-19,Bronze,Active
+AG028,Niger Academy,Academy,Nigeria,BD01,HC695724,2026-06-22,Bronze,Active
+AG029,Kisumu Traders Club,Community,Kenya,BD01,HC213652,2026-03-16,Bronze,Active
+AG030,Calabar Crypto,KOL,Nigeria,BD03,HC601328,2026-07-31,Bronze,Active

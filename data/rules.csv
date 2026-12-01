@@ -1,0 +1,5 @@
+tier,min_active_traders,min_monthly_fees_usdt,rebate_rate
+Bronze,0,0,0.2
+Silver,10,1000,0.3
+Gold,25,2500,0.4
+Platinum,50,8000,0.5
